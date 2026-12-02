@@ -1,0 +1,17 @@
+# Secrets & local data — never commit
+.env
+*.db
+backend/uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs
+logs/
+
+# OS / editor
+Thumbs.db
+.DS_Store
