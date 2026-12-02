@@ -1,0 +1,17 @@
+[Unit]
+Description=Mini Video Hub (FastAPI/uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/mvh/backend
+ExecStart=/opt/mvh/venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=3
+# media.db + uploads live here; make sure www-data can write
+ReadWritePaths=/opt/mvh/backend
+
+[Install]
+WantedBy=multi-user.target
