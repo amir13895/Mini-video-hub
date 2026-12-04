@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مدیریت — مینی ویدیو هاب</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='11' fill='%232b44ff'/%3E%3Cpath d='M13 10.5v13l11-6.5z' fill='%23ffc83d'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0a0b;--fg:#f6efe6;--mut:#a9a49b;--pri:#f2c230;--onp:#0a0a0b;--card:#151517;--bd:#2c2c31;--er:#ff8a80;--ok:#5ad48f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 Vazirmatn,Tahoma,sans-serif;padding-bottom:60px}
+a,button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+header{padding:18px 0;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:20px}
+.logo small{color:var(--pri);font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-inline-start:8px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+nav button{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:7px 18px;cursor:pointer;transition:border-color .2s,color .2s}
+nav button:hover{border-color:var(--pri);color:var(--pri)}
+nav button.on{background:var(--pri);color:var(--onp);border-color:transparent;font-weight:700}
+h2{margin:18px 0 12px;font-size:22px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:18px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--pri)}
+.stat span{color:var(--mut);font-size:13px}
+.stat.warn b{color:var(--er)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:start;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+tr:hover td{background:#ffffff06}
+.btn{background:var(--pri);color:var(--onp);border:0;border-radius:999px;padding:8px 20px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px #f2c23099}
+.btn2{background:none;border:1px solid var(--bd);border-radius:10px;padding:5px 12px;cursor:pointer;font-size:13px;transition:border-color .2s,color .2s}
+.badgeNew{display:inline-block;background:var(--pri);color:#111;border-radius:999px;padding:1px 9px;font:700 11px/1.7 inherit;vertical-align:middle}
+.quoteQ{border-inline-start:3px solid var(--pri);background:#ffffff10;border-radius:6px;padding:3px 8px;margin:5px 0;font-size:12px;opacity:.85}
+.quoteQ b{font-weight:700}
+.btn2:hover{border-color:var(--pri);color:var(--pri)}
+.danger{color:#ff8a80!important}
+label{display:block;font-size:13px;margin:10px 0 4px;font-weight:600}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
+.grid2{display:grid;gap:0 16px;grid-template-columns:1fr 1fr}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut)}
+#loginBox{max-width:360px;margin:12vh auto;text-align:center}
+#loginBox input{margin-bottom:12px}
+.msg{min-height:1.4em;font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--er)}
+.pbar{height:12px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;width:0%;background:var(--pri);border-radius:999px;transition:width .2s}
+.pinfo{font-size:12px;color:var(--mut);margin-top:6px;min-height:1.4em}
+.pinfo b{color:var(--pri);font-size:14px}
+.adminrow{display:flex;gap:8px;flex-wrap:wrap}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.item:last-child{border-bottom:0}
+.item .t{flex:1;min-width:180px;overflow-wrap:anywhere}
+.item .t small{color:var(--mut);display:block}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+ <div class="logo">مینی ویدیو هاب<small>ADMIN</small></div>
+ <div class="row">
+  <a class="btn2" href="/" target="_blank">مشاهده سایت ↗</a>
+  <button class="btn2" id="logout" hidden>خروج</button>
+ </div>
+</header>
+<div id="app">
+ <div id="loginBox" class="box">
+  <h2>ورود مدیر</h2>
+  <input id="pw" type="password" placeholder="رمز عبور مدیر" autocomplete="current-password">
+  <div class="msg" id="loginMsg"></div>
+  <button class="btn" id="loginBtn">ورود</button>
+ </div>
+ <div id="panel" hidden>
+  <nav id="tabs">
+   <button data-tab="stats" class="on">وضعیت</button>
+   <button data-tab="media">محتوا</button>
+   <button data-tab="upload">آپلود</button>
+   <button data-tab="top6">برترها (Top 6)</button>
+   <button data-tab="playlists">پلی‌لیست‌ها</button>
+   <button data-tab="comments">دیدگاه‌ها</button>
+   <button data-tab="chat">چت</button>
+   <button data-tab="requests">درخواست‌ها</button>
+  </nav>
+  <div id="tab-stats"></div>
+  <div id="tab-media"></div>
+  <div id="tab-upload"></div>
+  <div id="tab-top6"></div>
+  <div id="tab-playlists"></div>
+  <div id="tab-comments"></div>
+  <div id="tab-chat"></div>
+  <div id="tab-requests"></div>
+ </div>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOKEN=sessionStorage.getItem('mvh_admin_token')||'';
+const auth=()=>({'Authorization':'Bearer '+TOKEN});
+const fmtSize=n=>{n=+n||0;if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB'};
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function msg(el,text,ok){el.textContent=text;el.className='msg '+(ok?'ok':'bad');setTimeout(()=>{if(el.textContent===text)el.textContent=''},3500)}
+async function api(path,opt={}){
+ opt.headers=Object.assign({},auth(),opt.headers);
+ if(opt.json){opt.body=JSON.stringify(opt.json);opt.headers['Content-Type']='application/json';delete opt.json}
+ const r=await fetch(path,opt);
+ if(r.status===401||r.status===403){logout();throw new Error('نشست منقضی شد')}
+ const x=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(x.detail||('خطا '+r.status));
+ return x;
+}
+/* ---------- auth ---------- */
+function showPanel(){$('#loginBox').hidden=true;$('#panel').hidden=false;$('#logout').hidden=false;switchTab('stats')}
+function logout(){TOKEN='';try{sessionStorage.removeItem('mvh_admin_token')}catch(e){}
+ $('#loginBox').hidden=false;$('#panel').hidden=true;$('#logout').hidden=true}
+$('#loginBtn').onclick=doLogin;
+$('#pw').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+async function doLogin(){
+ const p=$('#pw').value;if(!p)return;
+ const f=new FormData();f.append('password',p);
+ try{
+  const r=await fetch('/api/admin/login',{method:'POST',body:f});
+  const x=await r.json();
+  if(!r.ok)throw new Error(x.detail||'ورود ناموفق');
+  TOKEN=x.access_token;sessionStorage.setItem('mvh_admin_token',TOKEN);
+  msg($('#loginMsg'),'ورود موفق ✓',true);showPanel();
+ }catch(e){msg($('#loginMsg'),e.message,false)}
+}
+$('#logout').onclick=logout;
+/* ---------- tabs ---------- */
+let curTab='';
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function switchTab(t){
+ curTab=t;
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ ['stats','media','upload','top6','playlists','comments','chat','requests'].forEach(x=>$('#tab-'+x).hidden=x!==t);
+ ({stats:loadStats,media:loadMedia,upload:renderUpload,top6:loadTop6,playlists:loadPlaylists,comments:loadComments,chat:loadChat,requests:loadRequests})[t]();
+}
+/* ---------- stats ---------- */
+async function loadStats(){
+ const el=$('#tab-stats');el.innerHTML='<div class="box"><p class="mut">در حال بارگذاری…</p></div>';
+ try{
+  const h=await api('/api/health');
+  el.innerHTML=`<div class="stats">
+   <div class="stat"><b>${fa(h.media_count)}</b><span>محتوا</span></div>
+   <div class="stat ${h.orphan_files.length?'warn':''}"><b>${fa(h.orphan_files.length)}</b><span>فایل یتیم</span></div>
+   <div class="stat ${h.missing_files.length?'warn':''}"><b>${fa(h.missing_files.length)}</b><span>فایل گمشده</span></div>
+   <div class="stat"><b>${h.admin_configured?'✓':'✗'}</b><span>رمز مدیر</span></div>
+  </div>
+  ${h.notify_email?`<div class="box"><p class="mut">اطلاع‌رسانی ایمیل فعال است: <span dir="ltr">${esc(h.notify_email)}</span></p></div>`:''}
+  <div class="box"><div class="row">
+   <button class="btn2" id="resync">ثبت فایل‌های یتیم</button>
+   <span class="msg" id="syMsg"></span>
+  </div></div>`;
+  $('#resync').onclick=async()=>{try{const x=await api('/api/admin/resync',{method:'POST'});msg($('#syMsg'),'ثبت شد: '+x.registered.length+' فایل',true);loadStats()}catch(e){msg($('#syMsg'),e.message,false)}};
+ }catch(e){el.innerHTML='<div class="box"><p class="bad">'+esc(e.message)+'</p></div>'}
+}
+/* ---------- media ---------- */
+async function loadMedia(){
+ const el=$('#tab-media');el.innerHTML='<div class="box"><p class="mut">در حال بارگذاری…</p></div>';
+ try{
+  const items=await api('/api/media');
+  el.innerHTML=`<div class="box"><h2 style="margin-top:0">محتوا (${fa(items.length)})</h2>${
+   items.length?`<table><thead><tr><th>عنوان</th><th>نوع</th><th>حجم</th><th>بازدید</th><th>دسته / برچسب</th><th></th></tr></thead><tbody>`+
+   items.map(m=>`<tr>
+    <td>${esc(m.title)}<small class="mut" dir="ltr">#${m.id}</small></td>
+    <td>${m.kind==='video'?'🎬 ویدیو':'🎵 موسیقی'}</td>
+    <td>${fmtSize(m.size_bytes)}</td>
+    <td>${fa(m.views||0)}</td>
+    <td>${esc(m.category||'—')}${m.tags.length?'<br>'+m.tags.map(t=>`<small>#${esc(t)}</small>`).join(' '):''}</td>
+    <td><div class="adminrow">
+     <button class="btn2" data-act="edit" data-id="${m.id}">عنوان</button>
+     <button class="btn2" data-act="meta" data-id="${m.id}">دسته/برچسب</button>
+     ${m.kind==='video'?`<button class="btn2" data-act="variant" data-id="${m.id}">+کیفیت</button>`:''}
+     <button class="btn2" data-act="sub" data-id="${m.id}">+زیرنویس</button>
+     <button class="btn2" data-act="del" data-id="${m.id}" class="danger danger">حذف</button>
+    </div></td>
+   </tr>`).join('')+'</tbody></table>':'<p class="mut">هنوز محتوایی نیست. از تب آپلود شروع کن.</p>'}</div>`;
+  el.querySelectorAll('button[data-act]').forEach(b=>b.onclick=()=>mediaAction(b.dataset.act,b.dataset.id));
+ }catch(e){el.innerHTML='<div class="box"><p class="bad">'+esc(e.message)+'</p></div>'}
+}
+async function mediaAction(act,id){
+ try{
+  if(act==='edit'){const t=prompt('عنوان جدید:','');if(!t?.trim())return;
+   const f=new FormData();f.append('title',t.trim());await api(`/api/admin/media/${id}`,{method:'PATCH',body:f});loadMedia();}
+  else if(act==='meta'){const c=prompt('دسته‌بندی:',''),g=prompt('برچسب‌ها (با کاما):','');
+   if(c===null||g===null)return;
+   const f=new FormData();f.append('title',(await api('/api/media')).find(m=>m.id==id).title);f.append('category',c.trim());f.append('tags',g.trim());
+   await api(`/api/admin/media/${id}`,{method:'PATCH',body:f});loadMedia();}
+  else if(act==='variant'){const inp=document.createElement('input');inp.type='file';inp.accept='video/*';
+   inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const label=prompt('برچسب کیفیت (مثلاً 720p):','720p')||'720p';
+    const f=new FormData();f.append('label',label);f.append('file',file);
+    await api(`/api/admin/media/${id}/variants`,{method:'POST',body:f});loadMedia()};
+   inp.click();}
+  else if(act==='sub'){const inp=document.createElement('input');inp.type='file';inp.accept='.vtt,.srt';
+   inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const lang=prompt('کد زبان زیرنویس:','fa')||'fa';
+    const f=new FormData();f.append('lang',lang);f.append('label',lang);f.append('file',file);
+    await api(`/api/admin/media/${id}/subtitles`,{method:'POST',body:f});loadMedia()};
+   inp.click();}
+  else if(act==='del'){if(!confirm('این محتوا برای همیشه حذف شود؟'))return;
+   await api(`/api/admin/media/${id}`,{method:'DELETE'});loadMedia();}
+ }catch(e){alert(e.message)}
+}
+/* ---------- upload ---------- */
+let upBusy=false;
+function renderUpload(){
+ const el=$('#tab-upload');
+ el.innerHTML=`<div class="box"><h2 style="margin-top:0">آپلود محتوای جدید</h2>
+  <div class="grid2">
+   <div><label>عنوان</label><input id="upTitle" maxlength="100" placeholder="مثلاً: رانندگی شبانه"></div>
+   <div><label>نوع</label><select id="upKind"><option value="video">ویدیو</option><option value="audio">موسیقی</option></select></div>
+   <div><label>دسته‌بندی (اختیاری)</label><input id="upCat" maxlength="60" placeholder="مثلاً: منظره"></div>
+   <div><label>برچسب‌ها (با کاما، اختیاری)</label><input id="upTags" maxlength="300" placeholder="شب, جاده, حال‌وهوا"></div>
+  </div>
+  <label>فایل</label><input id="upFile" type="file">
+  <label>کاور (اختیاری، jpg)</label><input id="upThumb" type="file" accept="image/*">
+  <div class="row" style="margin-top:14px"><button class="btn" id="upGo">آپلود</button><span class="msg" id="upMsg"></span></div>
+  <div id="upProg" hidden><div class="pbar"><i id="upBar"></i></div><div class="pinfo" id="upInfo"></div></div>
+  <p class="mut">حداکثر حجم هر فایل: ۱٫۵ گیگابایت. اگر ffmpeg روی سیستم نصب باشد، کاور ویدیو خودکار ساخته می‌شود.</p></div>`;
+ $('#upGo').onclick=()=>{
+  const file=$('#upFile').files[0];if(!file){msg($('#upMsg'),'فایل را انتخاب کن',false);return}
+  if(upBusy)return;
+  const f=new FormData();
+  f.append('title',$('#upTitle').value.trim()||file.name.replace(/\.[^.]+$/,''));
+  f.append('kind',$('#upKind').value);
+  f.append('category',$('#upCat').value.trim());
+  f.append('tags',$('#upTags').value.trim());
+  f.append('file',file);
+  const th=$('#upThumb').files[0];if(th)f.append('thumbnail',th);
+  /* fetch() has no upload progress -> XHR + upload.onprogress drives the bar */
+  upBusy=true;
+  const btn=$('#upGo');btn.disabled=true;btn.textContent='در حال آپلود…';
+  const prog=$('#upProg');prog.hidden=false;
+  const t0=performance.now();
+  const fin=(text,good)=>{upBusy=false;btn.disabled=false;btn.textContent='آپلود';msg($('#upMsg'),text,good);
+   setTimeout(()=>{const p=$('#upProg');if(p)p.hidden=true},1800)};
+  const xhr=new XMLHttpRequest();
+  xhr.open('POST','/api/admin/upload');xhr.responseType='json';
+  xhr.setRequestHeader('Authorization','Bearer '+TOKEN);
+  xhr.upload.onprogress=e=>{
+   if(!e.lengthComputable)return;
+   const bar=$('#upBar'),info=$('#upInfo');if(!bar)return;
+   const pct=Math.min(100,e.loaded/e.total*100);
+   bar.style.width=pct.toFixed(1)+'%';
+   const sec=(performance.now()-t0)/1000,spd=sec>0?e.loaded/sec:0;
+   const eta=spd>0?Math.max(1,Math.round((e.total-e.loaded)/spd)):null;
+   info.innerHTML=`<b>${fa(Math.round(pct))}٪</b> — <span dir="ltr">${fmtSize(e.loaded)} / ${fmtSize(e.total)}</span>${spd>0?` — سرعت <span dir="ltr">${fmtSize(spd)}/s</span>`:''}${eta?` — حدود ${fa(eta)} ثانیه مانده`:''}`;
+  };
+  xhr.upload.onload=()=>{ /* bytes fully sent; server may still write the file / build the cover */
+   const bar=$('#upBar'),info=$('#upInfo');if(bar)bar.style.width='100%';
+   if(info)info.innerHTML=`<b>${fa(100)}٪</b> — ارسال کامل شد؛ در حال پردازش روی سرور…`};
+  xhr.onload=()=>{
+   const x=xhr.response||{};
+   if(xhr.status===401||xhr.status===403){logout();fin('نشست منقضی شد',false);return}
+   if(xhr.status>=200&&xhr.status<300){fin('آپلود شد ✓ '+(x.title||''),true);$('#upFile').value='';$('#upThumb').value='';}
+   else fin(x.detail||('خطا '+xhr.status),false);
+  };
+  xhr.onerror=()=>fin('خطای شبکه در آپلود',false);
+  xhr.send(f);
+ };
+}
+/* ---------- Top 6 (featured) ---------- */
+let featuredIds=[];
+async function loadTop6(){
+ const el=$('#tab-top6');el.innerHTML='<div class="box"><p class="mut">در حال بارگذاری…</p></div>';
+ try{
+  const [f,all]=await Promise.all([api('/api/admin/featured'),api('/api/media')]);
+  featuredIds=f.ids||[];
+  const byId={};all.forEach(m=>byId[m.id]=m);
+  const cur=featuredIds.map(id=>byId[id]).filter(Boolean);
+  const candidates=all.filter(m=>m.kind==='video'&&!featuredIds.includes(m.id));
+  const full=cur.length>=6;
+  el.innerHTML=`<div class="box"><h2 style="margin-top:0">ویدیوهای برتر صفحه‌ی اصلی (Top 6)</h2>
+   <p class="mut">این‌ها همان کارت‌های ریل «ویدیوهای برتر» و ویدیوی بزرگ اول صفحه (هیرو) هستند. اگر چیزی انتخاب نکنی، به‌طور خودکار ۶ ویدیوی جدیدترین نمایش داده می‌شود.</p>
+   ${cur.length?cur.map((m,i)=>`<div class="item"><div class="t"><b>${fa(i+1)}. ${esc(m.title)}</b> <small class="mut" dir="ltr">#${m.id} · 🎬</small></div>
+    <div class="adminrow">
+     <button class="btn2" data-up="${m.id}" ${i===0?'disabled':''}>↑</button>
+     <button class="btn2" data-down="${m.id}" ${i===cur.length-1?'disabled':''}>↓</button>
+     <button class="btn2 danger" data-rm="${m.id}">حذف از برترها</button>
+    </div></div>`).join(''):'<p class="mut">چیزی انتخاب نشده (حالت خودکار).</p>'}
+   ${candidates.length?`<div class="row" style="margin-top:16px"><select id="fAdd" style="max-width:340px">${candidates.map(m=>`<option value="${m.id}">${esc(m.title)} — #${m.id}</option>`).join('')}</select>
+    <button class="btn2" id="fAddGo" ${full?'disabled':''}>+ افزودن${full?' (پر است)':''}</button></div>`:'<p class="mut" style="margin-top:12px">ویدیوی دیگری برای افزودن نیست.</p>'}
+  </div>`;
+  const save=async ids=>{try{await api('/api/admin/featured',{method:'POST',json:{ids}});featuredIds=ids;loadTop6()}catch(e){alert(e.message)}};
+  el.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=featuredIds.indexOf(+b.dataset.up);if(i>0){const a=[...featuredIds];[a[i-1],a[i]]=[a[i],a[i-1]];save(a)}});
+  el.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{const i=featuredIds.indexOf(+b.dataset.down);if(i>=0&&i<featuredIds.length-1){const a=[...featuredIds];[a[i+1],a[i]]=[a[i],a[i+1]];save(a)}});
+  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>save(featuredIds.filter(x=>x!==+b.dataset.rm)));
+  const add=el.querySelector('#fAddGo');
+  if(add)add.onclick=()=>{if(featuredIds.length>=6){alert('حداکثر ۶ ویدیو.');return}const v=+el.querySelector('#fAdd').value;if(v)save([...featuredIds,v])};
+ }catch(e){el.innerHTML='<div class="box"><p class="bad">'+esc(e.message)+'</p></div>'}
+}
+
+/* ---------- playlists ---------- */
+async function loadPlaylists(){
+ const el=$('#tab-playlists');el.innerHTML='<div class="box"><p class="mut">در حال بارگذاری…</p></div>';
+ try{
+  const pls=await api('/api/playlists'),all=await api('/api/media');
+  el.innerHTML=`<div class="box"><div class="row"><h2 style="margin:0">پلی‌لیست‌ها</h2>
+   <button class="btn2" id="plNew">＋ جدید</button></div>
+   ${pls.map(p=>`<div class="item"><div class="t"><b>${esc(p.title)}</b> <small dir="ltr">#${p.id} · ${p.items.length} آیتم</small>
+    <div class="mut">${p.items.map(i=>esc(i.title)).join(' · ')||'خالی'}</div></div>
+    <div class="adminrow">
+     <button class="btn2" data-add="${p.id}">+افزودن محتوا</button>
+     <button class="btn2 danger" data-del="${p.id}">حذف پلی‌لیست</button>
+    </div></div>`).join('')||'<p class="mut">پلی‌لیستی نیست.</p>'}</div>`;
+  $('#plNew').onclick=async()=>{const t=prompt('نام پلی‌لیست:','');if(!t?.trim())return;
+   await api('/api/admin/playlists',{method:'POST',json:{title:t.trim()}});loadPlaylists()};
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('حذف شود؟'))return;
+   await api(`/api/admin/playlists/${b.dataset.del}`,{method:'DELETE'});loadPlaylists()});
+  el.querySelectorAll('[data-add]').forEach(b=>b.onclick=async()=>{
+   const list=all.map(m=>`${m.id}: ${m.title}`).join('\n');
+   const raw=prompt('شناسه محتوا را وارد کن:\n'+list,'');const mid=parseInt(raw,10);
+   if(!mid||!all.some(m=>m.id===mid))return;
+   await api(`/api/admin/playlists/${b.dataset.add}/items`,{method:'POST',json:{media_id:mid}});loadPlaylists()});
+ }catch(e){el.innerHTML='<div class="box"><p class="bad">'+esc(e.message)+'</p></div>'}
+}
+/* ---------- comments ---------- */
+async function loadComments(){
+ const el=$('#tab-comments');el.innerHTML='<div class="box"><p class="mut">در حال بارگذاری…</p></div>';
+ try{
+  const list=await api('/api/admin/comments');
+  el.innerHTML=`<div class="box"><h2 style="margin-top:0">دیدگاه‌ها (${fa(list.length)})</h2>${
+   list.map(c=>`<div class="item"><div class="t"><b>${esc(c.author)}</b> روی «${esc(c.media_title||'?')}»
+    <div>${esc(c.text)}</div><small class="mut" dir="ltr">${esc(c.created_at)}</small></div>
+    <button class="btn2 danger" data-id="${c.id}">حذف</button></div>`).join('')||'<p class="mut">دیدگاهی نیست.</p>'}</div>`;
+  el.querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{
+   await api(`/api/admin/comments/${b.dataset.id}`,{method:'DELETE'});loadComments()});
+ }catch(e){el.innerHTML='<div class="box"><p class="bad">'+esc(e.message)+'</p></div>'}
+}
+/* ---------- chat ---------- */
+let chatUser='',chatReplyTo=null;
+async function loadChat(){
+ const el=$('#tab-chat');el.innerHTML='<div class="box"><p class="mut">در حال بارگذاری…</p></div>';
+ try{
+  const list=await api('/api/admin/messages');
+  const byId={};list.forEach(m=>byId[m.id]=m);
+  const users=[...new Set(list.filter(m=>!m.from_admin).map(m=>m.username||m.author))].reverse();
+  if(!chatUser||!users.includes(chatUser))chatUser=users[0]||'';
+  const unread={};list.forEach(m=>{if(!m.from_admin&&!m.read){const u=m.username||m.author;unread[u]=(unread[u]||0)+1}});
+  const totalUnread=Object.values(unread).reduce((a,b)=>a+b,0);
+  const msgs=list.filter(m=>(m.username||m.author)===chatUser);
+  const quote=m=>{const p=m&&byId[m];if(!p)return '';return `<div class="quoteQ"><b>${esc(p.from_admin?'ادمین':p.author)}</b> ${esc(String(p.text).slice(0,70))}</div>`};
+  el.innerHTML=`<div class="box"><h2 style="margin-top:0">چت خصوصی (${fa(users.length)} کاربر${totalUnread?` · <span class="badgeNew">${fa(totalUnread)} پیام جدید</span>`:''})</h2>${
+   users.length?`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <select id="cuSel" style="max-width:280px">${users.map(u=>`<option value="${esc(u)}" ${u===chatUser?'selected':''}>${esc(u)}${unread[u]?` — ${fa(unread[u])} جدید`:''}</option>`).join('')}</select>
+    <button class="btn2" id="cuRead">علامت‌زدن به‌عنوان خوانده‌شده</button></div>
+   <div id="cuMsgs" style="max-height:50vh;overflow-y:auto;margin:12px 0;display:flex;flex-direction:column;gap:8px">${
+    msgs.map(m=>`<div class="item" style="${m.from_admin?'border-color:var(--pri)':''}${!m.from_admin&&!m.read?';box-shadow:inset 3px 0 0 var(--pri)':''}"><div class="t"><b>${esc(m.author)}</b>${!m.from_admin&&!m.read?' <span class="badgeNew">جدید</span>':''}
+    ${quote(m.reply_to)}<div>${esc(m.text)}</div><small class="mut" dir="ltr">${esc(m.ts)}</small></div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+     <button class="btn2" data-reply="${m.id}">پاسخ</button>
+     <button class="btn2 danger" data-id="${m.id}">حذف</button></div></div>`).join('')||'<p class="mut">پیامی نیست.</p>'}
+   </div>
+   <div id="cuReplyBar" style="display:${chatReplyTo?'flex':'none'};gap:8px;align-items:center;background:#ffffff10;border-inline-start:3px solid var(--pri);border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:12px">
+    <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">پاسخ به: ${esc(chatReplyTo?(byId[chatReplyTo]?String(byId[chatReplyTo].text).slice(0,50):''):'')}</span>
+    <button class="btn2" id="cuReplyCancel">✕</button></div>
+   <div style="display:flex;gap:8px"><input id="cuReply" placeholder="پاسخ به ${esc(chatUser||'')}…" style="flex:1"><button class="btn2" id="cuGo">ارسال</button></div>
+   `:'<p class="mut">هیچ گفتگویی شروع نشده.</p>'}</div>`;
+  const sel=el.querySelector('#cuSel');if(sel)sel.onchange=e=>{chatUser=e.target.value;chatReplyTo=null;loadChat()};
+  const rd=el.querySelector('#cuRead');if(rd)rd.onclick=async()=>{
+   try{await api('/api/admin/messages/read',{method:'POST',json:{username:chatUser}});loadChat()}
+   catch(e){alert(e.message)}};
+  el.querySelectorAll('button[data-reply]').forEach(b=>b.onclick=()=>{
+   chatReplyTo=+b.dataset.reply;loadChat()});
+  const rc=el.querySelector('#cuReplyCancel');if(rc)rc.onclick=()=>{chatReplyTo=null;loadChat()};
+  el.querySelectorAll('button[data-id]').forEach(b=>b.onclick=async()=>{
+   await api(`/api/admin/messages/${b.dataset.id}`,{method:'DELETE'});loadChat()});
+  const go=el.querySelector('#cuGo');if(go)go.onclick=async()=>{
+   const inp=el.querySelector('#cuReply'),t=inp.value.trim();if(!t||!chatUser)return;
+   try{await api('/api/admin/messages',{method:'POST',json:{username:chatUser,text:t,reply_to:chatReplyTo}});chatReplyTo=null;loadChat()}
+   catch(e){alert(e.message)}};
+ }catch(e){el.innerHTML='<div class="box"><p class="bad">'+esc(e.message)+'</p></div>'}
+}
+
+/* ---------- contact requests (stored by old form; read-only archive) ---------- */
+async function loadRequests(){
+ const el=$('#tab-requests');el.innerHTML='<div class="box"><p class="mut">در حال بارگذاری…</p></div>';
+ try{
+  const list=await api('/api/admin/requests');
+  el.innerHTML=`<div class="box"><h2 style="margin-top:0">درخواست‌های تماس (${fa(list.length)})</h2>
+   <p class="mut">بایگانی فرم تماس قبلی سایت. پیام‌های جدید از طریق جیمیل می‌رسند.</p>${
+   list.map(x=>`<div class="item"><div class="t"><b>${esc(x.name)}</b> · <span dir="ltr">${esc(x.email)}</span>
+    <div>${esc(x.message)}</div><small class="mut">${esc(x.kind)} · <span dir="ltr">${esc(x.created_at)}</span></small></div></div>`).join('')||'<p class="mut">درخواستی نیست.</p>'}</div>`;
+ }catch(e){el.innerHTML='<div class="box"><p class="bad">'+esc(e.message)+'</p></div>'}
+}
+/* boot */
+if(TOKEN){api('/api/admin/verify').then(showPanel).catch(logout)}
+</script>
+</body>
+</html>
